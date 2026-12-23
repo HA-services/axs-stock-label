@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_template_list" model="ir.ui.view">
+        <field name="name">axl.label.template.list</field>
+        <field name="model">axl.label.template</field>
+        <field name="arch" type="xml">
+            <tree string="Label Templates">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="label_type"/>
+                <field name="layout"/>
+                <field name="label_width" string="Width (mm)"/>
+                <field name="label_height" string="Height (mm)"/>
+                <field name="labels_per_page"/>
+                <field name="is_default"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_template_form" model="ir.ui.view">
+        <field name="name">axl.label.template.form</field>
+        <field name="model">axl.label.template</field>
+        <field name="arch" type="xml">
+            <form string="Label Template">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Shelf labels 50 x 30 mm"/></h1>
+                    </div>
+                    <group>
+                        <group string="Use">
+                            <field name="label_type"/>
+                            <field name="is_default"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Text">
+                            <field name="font_size"/>
+                            <field name="padding"/>
+                            <field name="border"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Size and Layout" name="layout">
+                            <group>
+                                <group string="Label">
+                                    <field name="layout" widget="radio"/>
+                                    <field name="label_width"/>
+                                    <field name="label_height"/>
+                                </group>
+                                <group string="Sheet" invisible="layout != 'sheet'">
+                                    <field name="page_width"/>
+                                    <field name="page_height"/>
+                                    <field name="columns"/>
+                                    <field name="rows"/>
+                                    <field name="margin_top"/>
+                                    <field name="margin_left"/>
+                                    <field name="spacing_h"/>
+                                    <field name="spacing_v"/>
+                                    <field name="labels_per_page"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Content" name="content">
+                            <group>
+                                <group string="Fields">
+                                    <field name="show_name"/>
+                                    <field name="show_code"/>
+                                    <field name="show_attributes" invisible="label_type != 'product'"/>
+                                    <field name="show_price" invisible="label_type != 'product'"/>
+                                    <field name="pricelist_id" invisible="not show_price or label_type != 'product'"/>
+                                    <field name="show_lot" invisible="label_type != 'product'"/>
+                                    <field name="show_expiry" invisible="label_type not in ('product', 'lot')"/>
+                                    <field name="show_package" invisible="label_type not in ('product', 'lot')"/>
+                                    <field name="show_location" invisible="label_type == 'location'"/>
+                                    <field name="show_company"/>
+                                    <field name="show_date"/>
+                                    <field name="custom_text"/>
+                                </group>
+                                <group string="Barcode">
+                                    <field name="show_barcode"/>
+                                    <field name="barcode_type" invisible="not show_barcode"/>
+                                    <field name="barcode_fallback" invisible="not show_barcode or label_type != 'product'"/>
+                                    <field name="barcode_height" invisible="not show_barcode"/>
+                                    <field name="show_barcode_text" invisible="not show_barcode"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_template_search" model="ir.ui.view">
+        <field name="name">axl.label.template.search</field>
+        <field name="model">axl.label.template</field>
+        <field name="arch" type="xml">
+            <search string="Label Templates">
+                <field name="name"/>
+                <filter name="product" string="Product" domain="[('label_type', '=', 'product')]"/>
+                <filter name="lot" string="Lot/Serial" domain="[('label_type', '=', 'lot')]"/>
+                <filter name="package" string="Package" domain="[('label_type', '=', 'package')]"/>
+                <filter name="location" string="Location" domain="[('label_type', '=', 'location')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_type" string="Label Type" context="{'group_by': 'label_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_templates" model="ir.actions.act_window">
+        <field name="name">Label Templates</field>
+        <field name="res_model">axl.label.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_template_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a label template</p>
+            <p>Set the label size, the sheet layout or label printer format, and what each label shows.</p>
+        </field>
+    </record>
+</odoo>
