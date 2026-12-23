@@ -1,0 +1,27 @@
+{
+    'name': 'AXSync Stock Product Labels',
+    'version': '19.0.1.0.0',
+    'summary': 'Print product, lot/serial, package and location labels from transfers, adjustments, products, lots, '
+               'packages, locations, scrap orders and moves history, with editable label templates',
+    'description': 'Barcode labels for inventory by AXSync.',
+    'category': 'Inventory/Inventory',
+    'author': 'AXSync',
+    'website': 'https://axsync.com',
+    'support': 'hunain@axsync.com',
+    'license': 'OPL-1',
+    'price': 18.0,
+    'currency': 'USD',
+    'depends': ['stock'],
+    'data': [
+        'security/ir.model.access.csv',
+        'security/rules.xml',
+        'report/label_report.xml',
+        'data/templates.xml',
+        'views/template_views.xml',
+        'views/wizard_views.xml',
+        'views/settings_views.xml',
+    ],
+    'images': ['static/description/banner.png'],
+    'installable': True,
+    'application': False,
+}
