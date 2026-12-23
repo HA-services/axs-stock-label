@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_labels" model="ir.actions.report">
+        <field name="name">Labels</field>
+        <field name="model">axl.label.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">axs_stock_label.report_labels</field>
+        <field name="print_report_name">'Labels'</field>
+    </record>
+    <record id="action_report_labels_html" model="ir.actions.report">
+        <field name="name">Labels Preview</field>
+        <field name="model">axl.label.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">axs_stock_label.report_labels</field>
+    </record>
+
+    <template id="report_labels">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="wizard">
+                <t t-set="tpl" t-value="wizard.template_id"/>
+                <t t-set="page_w" t-value="tpl.label_width if tpl.layout == 'roll' else tpl.page_width"/>
+                <t t-set="page_h" t-value="tpl.label_height if tpl.layout == 'roll' else tpl.page_height"/>
+                <t t-set="inner_h" t-value="tpl.label_height - 2 * tpl.padding"/>
+                <t t-foreach="wizard._axl_pages()" t-as="page">
+                    <div class="axl_page" t-attf-style="position: relative; overflow: hidden; width: #{page_w}mm; height: #{page_h - 0.5}mm; #{'' if page_last else 'page-break-after: always;'} page-break-inside: avoid; font-family: Arial, Helvetica, sans-serif; font-size: #{tpl.font_size}pt; color: #000; line-height: 1.15;">
+                        <t t-foreach="page" t-as="label">
+                            <div class="axl_label" t-attf-style="position: absolute; overflow: hidden; box-sizing: border-box; left: #{label['left']}mm; top: #{label['top']}mm; width: #{tpl.label_width}mm; height: #{tpl.label_height}mm; padding: #{tpl.padding}mm; text-align: center; #{'border: 0.2mm solid #555;' if tpl.border else ''}">
+                                <div t-if="label['company']" style="font-size: 0.8em;" t-out="label['company']"/>
+                                <div t-if="label['title']" style="font-weight: bold; max-height: 2.4em; overflow: hidden;" t-out="label['title']"/>
+                                <div t-if="label['subtitle']" style="font-size: 0.85em;" t-out="label['subtitle']"/>
+                                <div t-if="label['big']" style="font-weight: bold; font-size: 1.35em; word-break: break-all;" t-out="label['big']"/>
+                                <t t-foreach="label['lines']" t-as="text">
+                                    <div style="font-size: 0.85em; white-space: nowrap; overflow: hidden;" t-out="text"/>
+                                </t>
+                                <div t-if="label['price']" style="font-weight: bold; font-size: 1.3em;" t-out="label['price']"/>
+                                <t t-if="label['barcode']">
+                                    <t t-if="label['symbology'] == 'QR'">
+                                        <div t-out="label['barcode']" t-options="{'widget': 'barcode', 'symbology': 'QR', 'width': 300, 'height': 300, 'img_style': 'width: %smm; height: %smm;' % (min(tpl.barcode_height * 2, inner_h * 0.6), min(tpl.barcode_height * 2, inner_h * 0.6))}"/>
+                                    </t>
+                                    <t t-else="">
+                                        <div t-out="label['barcode']" t-options="{'widget': 'barcode', 'symbology': label['symbology'], 'width': 600, 'height': 150, 'img_style': 'width: %smm; height: %smm;' % (tpl.label_width - 2 * tpl.padding - 2, min(tpl.barcode_height, inner_h * 0.5)), 'humanreadable': 0}"/>
+                                    </t>
+                                    <div t-if="tpl.show_barcode_text" style="font-size: 0.8em; letter-spacing: 0.05em;" t-out="label['barcode']"/>
+                                </t>
+                                <div t-if="label['date'] or label['custom']" style="font-size: 0.75em;">
+                                    <span t-if="label['custom']" t-out="label['custom']"/>
+                                    <span t-if="label['date']"> <t t-out="label['date']"/></span>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

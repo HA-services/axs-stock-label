@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_settings" model="ir.ui.view">
+        <field name="name">res.config.settings.axs.stock.label</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Product Labels" string="Product Labels" name="axs_stock_label" logo="/axs_stock_label/static/description/icon.png" groups="stock.group_stock_manager">
+                    <block title="Product Labels" name="axl_labels">
+                        <setting id="axl_default_quantity" string="Labels per product" help="Number of labels proposed for each product printed from the product list or form.">
+                            <field name="axl_default_quantity"/>
+                        </setting>
+                        <setting id="axl_templates" string="Label templates" help="Sizes, sheet layouts, label printer formats, fields and barcodes.">
+                            <button name="%(axs_stock_label.action_templates)d" type="action" string="Label Templates" icon="arrow_forward" class="btn-link"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

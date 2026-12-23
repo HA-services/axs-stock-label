@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_axl_label_template_user,axl.label.template user,axl.label.template,stock.group_stock_user,r,
+access_axl_label_template_manager,axl.label.template manager,axl.label.template,stock.group_stock_manager,crud,
+access_axl_label_wizard_user,axl.label.wizard user,axl.label.wizard,stock.group_stock_user,crud,
+access_axl_label_line_user,axl.label.line user,axl.label.line,stock.group_stock_user,crud,
+rule_template_company,Label templates: allowed companies,axl.label.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
