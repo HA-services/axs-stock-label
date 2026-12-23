@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_label_wizard_form" model="ir.ui.view">
+        <field name="name">axl.label.wizard.form</field>
+        <field name="model">axl.label.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Print Labels" class="o_axl_wizard">
+                <field name="layout" invisible="1"/>
+                <field name="from_picking" invisible="1"/>
+                <field name="picking_ids" invisible="1"/>
+                <group>
+                    <group>
+                        <field name="label_type"/>
+                        <field name="template_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="start_position" attrs="{'invisible': [('layout', '!=', 'sheet')]}"/>
+                    </group>
+                    <group>
+                        <field name="total_labels" string="Labels to Print"/>
+                        <field name="page_count"/>
+                        <field name="labels_per_page" attrs="{'invisible': [('layout', '!=', 'sheet')]}"/>
+                        <field name="sort_by"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Labels" name="labels">
+                        <div class="d-flex flex-wrap gap-2 mb-2 align-items-center">
+                            <button name="action_select_all" type="object" string="Select All" class="btn-secondary btn-sm"/>
+                            <button name="action_select_none" type="object" string="Select None" class="btn-secondary btn-sm"/>
+                            <button name="action_remove_empty" type="object" string="Remove Unselected and Empty Lines" class="btn-secondary btn-sm"/>
+                        </div>
+                        <field name="line_ids">
+                            <tree editable="bottom" decoration-muted="not selected or quantity == 0">
+                                <field name="sequence" widget="handle"/>
+                                <field name="selected" widget="boolean_toggle"/>
+                                <field name="product_id" attrs="{'required': [('parent.label_type', 'in', ['product', 'lot'])]}"/>
+                                <field name="lot_id" optional="show" attrs="{'column_invisible': [('parent.label_type', 'in', ['package', 'location'])]}"/>
+                                <field name="package_id" optional="show" attrs="{'column_invisible': [('parent.label_type', '=', 'location')]}"/>
+                                <field name="location_id" optional="show"/>
+                                <field name="picking_id" optional="hide" readonly="1"/>
+                                <field name="scrap_id" optional="hide" readonly="1"/>
+                                <field name="source_qty" optional="show" readonly="1"/>
+                                <field name="uom_id" optional="show" readonly="1"/>
+                                <field name="quantity"/>
+                            </tree>
+                        </field>
+                    </page>
+                    <page string="Quantities" name="options">
+                        <group>
+                            <group string="From the transfer" attrs="{'invisible': [('from_picking', '=', False)]}">
+                                <field name="picking_qty_type" widget="radio"/>
+                                <div colspan="2" class="text-muted">Demand: one label per unit ordered. Done: one label per unit processed, with its lot or serial number.</div>
+                            </group>
+                            <group string="Same number for every line">
+                                <field name="set_quantity"/>
+                                <button name="action_set_all" type="object" string="Apply to All Lines" class="btn-secondary" colspan="2"/>
+                            </group>
+                        </group>
+                        <group string="From the stock" attrs="{'invisible': [('label_type', '!=', 'product')]}">
+                            <group>
+                                <field name="location_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                <field name="stock_type" widget="radio"/>
+                            </group>
+                            <group>
+                                <div colspan="2" class="text-muted">One label per unit in stock, in the chosen locations or in all internal locations. Products counted in other units get one label.</div>
+                                <button name="action_set_stock_quantity" type="object" string="Set Quantity" class="btn-secondary" colspan="2"/>
+                            </group>
+                        </group>
+                    </page>
+                </notebook>
+                <footer>
+                    <button name="action_print" type="object" string="Print" class="btn-primary" data-hotkey="q"/>
+                    <button name="action_preview" type="object" string="Preview" class="btn-secondary"/>
+                    <button special="cancel" string="Cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_label_wizard" model="ir.actions.act_window">
+        <field name="name">Print Labels</field>
+        <field name="res_model">axl.label.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_labels_product_template" model="ir.actions.act_window">
+        <field name="name">Custom Product Labels</field>
+        <field name="res_model">axl.label.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,form,kanban</field>
+        <field name="groups_id" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+    <record id="action_labels_product" model="ir.actions.act_window">
+        <field name="name">Custom Product Labels</field>
+        <field name="res_model">axl.label.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="product.model_product_product"/>
+        <field name="binding_view_types">list,form,kanban</field>
+        <field name="groups_id" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+    <record id="action_labels_picking" model="ir.actions.act_window">
+        <field name="name">Custom Product Labels</field>
+        <field name="res_model">axl.label.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="groups_id" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+    <record id="action_labels_quant" model="ir.actions.act_window">
+        <field name="name">Custom Product Labels</field>
+        <field name="res_model">axl.label.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="stock.model_stock_quant"/>
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+    <record id="action_labels_lot" model="ir.actions.act_window">
+        <field name="name">Custom Product Labels</field>
+        <field name="res_model">axl.label.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="stock.model_stock_lot"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="groups_id" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+    <record id="action_labels_scrap" model="ir.actions.act_window">
+        <field name="name">Custom Product Labels</field>
+        <field name="res_model">axl.label.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="stock.model_stock_scrap"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="groups_id" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+    <record id="action_labels_move" model="ir.actions.act_window">
+        <field name="name">Custom Product Labels</field>
+        <field name="res_model">axl.label.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="stock.model_stock_move"/>
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+    <record id="action_labels_move_line" model="ir.actions.act_window">
+        <field name="name">Custom Product Labels</field>
+        <field name="res_model">axl.label.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="stock.model_stock_move_line"/>
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+    <record id="action_labels_package" model="ir.actions.act_window">
+        <field name="name">Custom Package Labels</field>
+        <field name="res_model">axl.label.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="stock.model_stock_quant_package"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="groups_id" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+    <record id="action_labels_location" model="ir.actions.act_window">
+        <field name="name">Custom Location Labels</field>
+        <field name="res_model">axl.label.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="stock.model_stock_location"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="groups_id" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+
+    <menuitem id="menu_print_labels" name="Print Labels" parent="stock.menu_stock_inventory_control" action="action_label_wizard" sequence="90" groups="stock.group_stock_user"/>
+    <menuitem id="menu_templates" name="Label Templates" parent="stock.menu_stock_config_settings" action="action_templates" sequence="90" groups="stock.group_stock_manager"/>
+</odoo>

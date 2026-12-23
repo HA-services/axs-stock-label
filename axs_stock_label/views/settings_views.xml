@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_settings" model="ir.ui.view">
+        <field name="name">res.config.settings.axs.stock.label</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="Product Labels" string="Product Labels" data-key="axs_stock_label" groups="stock.group_stock_manager">
+                    <h2>Product Labels</h2>
+<div class="row mt16 o_settings_container" name="axl_labels">
+                        <div class="col-12 col-lg-6 o_setting_box" id="axl_default_quantity"><div class="o_setting_right_pane"><span class="o_form_label">Labels per product</span><div class="text-muted">Number of labels proposed for each product printed from the product list or form.</div><div class="content-group"><div class="mt-2"><field name="axl_default_quantity"/></div></div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axl_templates"><div class="o_setting_right_pane"><span class="o_form_label">Label templates</span><div class="text-muted">Sizes, sheet layouts, label printer formats, fields and barcodes.</div><div class="content-group"><div class="mt-2"><button name="%(axs_stock_label.action_templates)d" type="action" string="Label Templates" icon="fa-arrow-right" class="btn-link"/></div></div></div></div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

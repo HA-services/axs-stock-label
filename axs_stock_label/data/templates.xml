@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="template_product_a4_21" model="axl.label.template">
+            <field name="name">Product labels 57 x 35 mm, A4 sheet of 21</field>
+            <field name="sequence">1</field>
+            <field name="label_type">product</field>
+            <field name="is_default" eval="True"/>
+            <field name="layout">sheet</field>
+            <field name="label_width">57</field>
+            <field name="label_height">35</field>
+            <field name="columns">3</field>
+            <field name="rows">7</field>
+            <field name="margin_left">16.5</field>
+            <field name="margin_top">17</field>
+            <field name="spacing_h">3</field>
+            <field name="spacing_v">3</field>
+            <field name="border" eval="True"/>
+            <field name="font_size">8</field>
+            <field name="barcode_height">9</field>
+        </record>
+        <record id="template_price_a4_24" model="axl.label.template">
+            <field name="name">Price tags 70 x 36 mm, A4 sheet of 24</field>
+            <field name="sequence">2</field>
+            <field name="label_type">product</field>
+            <field name="layout">sheet</field>
+            <field name="label_width">70</field>
+            <field name="label_height">36</field>
+            <field name="columns">3</field>
+            <field name="rows">8</field>
+            <field name="margin_left">0</field>
+            <field name="margin_top">4.5</field>
+            <field name="show_price" eval="True"/>
+            <field name="show_code" eval="False"/>
+            <field name="font_size">8</field>
+            <field name="barcode_height">8</field>
+        </record>
+        <record id="template_product_50x38" model="axl.label.template">
+            <field name="name">Product label 50 x 38 mm, label printer</field>
+            <field name="sequence">3</field>
+            <field name="label_type">product</field>
+            <field name="layout">roll</field>
+            <field name="label_width">50</field>
+            <field name="label_height">38</field>
+            <field name="page_width">50</field>
+            <field name="page_height">38</field>
+            <field name="columns">1</field>
+            <field name="rows">1</field>
+            <field name="margin_top">0</field>
+            <field name="font_size">8</field>
+            <field name="barcode_height">10</field>
+        </record>
+        <record id="template_product_66x25" model="axl.label.template">
+            <field name="name">Product label 66 x 25 mm, label printer</field>
+            <field name="sequence">4</field>
+            <field name="label_type">product</field>
+            <field name="layout">roll</field>
+            <field name="label_width">66</field>
+            <field name="label_height">25</field>
+            <field name="page_width">66</field>
+            <field name="page_height">25</field>
+            <field name="columns">1</field>
+            <field name="rows">1</field>
+            <field name="margin_top">0</field>
+            <field name="padding">1.5</field>
+            <field name="show_attributes" eval="False"/>
+            <field name="show_location" eval="False"/>
+            <field name="show_lot" eval="False"/>
+            <field name="font_size">7</field>
+            <field name="barcode_height">8</field>
+        </record>
+        <record id="template_lot_50x38" model="axl.label.template">
+            <field name="name">Lot/Serial label 50 x 38 mm</field>
+            <field name="label_type">lot</field>
+            <field name="is_default" eval="True"/>
+            <field name="layout">roll</field>
+            <field name="label_width">50</field>
+            <field name="label_height">38</field>
+            <field name="page_width">50</field>
+            <field name="page_height">38</field>
+            <field name="columns">1</field>
+            <field name="rows">1</field>
+            <field name="margin_top">0</field>
+            <field name="show_expiry" eval="True"/>
+            <field name="font_size">8</field>
+            <field name="barcode_height">9</field>
+        </record>
+        <record id="template_package_76x50" model="axl.label.template">
+            <field name="name">Package label 76 x 50 mm</field>
+            <field name="label_type">package</field>
+            <field name="is_default" eval="True"/>
+            <field name="layout">roll</field>
+            <field name="label_width">76</field>
+            <field name="label_height">50</field>
+            <field name="page_width">76</field>
+            <field name="page_height">50</field>
+            <field name="columns">1</field>
+            <field name="rows">1</field>
+            <field name="margin_top">0</field>
+            <field name="font_size">9</field>
+            <field name="barcode_height">13</field>
+        </record>
+        <record id="template_location_100x50" model="axl.label.template">
+            <field name="name">Location label 100 x 50 mm with QR code</field>
+            <field name="label_type">location</field>
+            <field name="is_default" eval="True"/>
+            <field name="layout">roll</field>
+            <field name="label_width">100</field>
+            <field name="label_height">50</field>
+            <field name="page_width">100</field>
+            <field name="page_height">50</field>
+            <field name="columns">1</field>
+            <field name="rows">1</field>
+            <field name="margin_top">0</field>
+            <field name="barcode_type">QR</field>
+            <field name="font_size">12</field>
+            <field name="barcode_height">12</field>
+        </record>
+    </data>
+</odoo>
