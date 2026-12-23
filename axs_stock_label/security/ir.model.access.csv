@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_axl_label_template_user,axl.label.template user,model_axl_label_template,stock.group_stock_user,1,0,0,0
+access_axl_label_template_manager,axl.label.template manager,model_axl_label_template,stock.group_stock_manager,1,1,1,1
+access_axl_label_wizard_user,axl.label.wizard user,model_axl_label_wizard,stock.group_stock_user,1,1,1,1
+access_axl_label_line_user,axl.label.line user,model_axl_label_line,stock.group_stock_user,1,1,1,1
